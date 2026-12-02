@@ -37,11 +37,11 @@ Kernel-checked Lean 4 / Mathlib formalization breaking down **Erdős Problem #68
 | **$k = 16$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k16.lean`](proofs/k16.lean) | **698** | Unconditional exclusion ([PR #153](https://github.com/conjectures-io/conjectures-contribution/pull/153)) |
 | **$k = 18$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k18.lean`](proofs/k18.lean) | **1,126** | Unconditional exclusion ([PR #155](https://github.com/conjectures-io/conjectures-contribution/pull/155)) |
 | **$k = 20$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k20.lean`](proofs/k20.lean) | **486** | Unconditional exclusion ([PR #155](https://github.com/conjectures-io/conjectures-contribution/pull/155)) |
-| $k = 22$ | Even | ⏳ Open | — | — | Candidate target for `general_even_k` framework |
+| **$k = 22$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k22.lean`](proofs/k22.lean) | **886** | Unconditional exclusion (Issue #1: scaled square-completion + 23-window CF lattice elimination) |
 | **$k = 24$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k24.lean`](proofs/k24.lean) | **491** | Unconditional exclusion ([PR #158](https://github.com/conjectures-io/conjectures-contribution/pull/158)) |
 
 ---
 
 ## Summary
-- **Total Verified Lean 4 Code:** **11,757 lines** across **12 standalone modules** (`5` structural/analytic lemmas + `7` explicit $k$-exclusions).
+- **Total Verified Lean 4 Code:** **12,644 lines** across **13 standalone modules** (`5` structural/analytic lemmas + `8` explicit $k$-exclusions).
 - **Author:** İbrahim Açıkgöz ([`acikgozibrahim032-hub`](https://github.com/acikgozibrahim032-hub)).
