@@ -1,0 +1,47 @@
+# Erdős Problem #686 ($N = 25$) — Modular Lean 4 Proof Roadmap
+
+Kernel-checked Lean 4 / Mathlib formalization breaking down **Erdős Problem #686 ($N = 25$)** into modular structural lemmas, analytic bounds, and explicit $k$-exclusions, tracking what is **proved in Lean 4** vs. what **remains open** to close the full conjecture.
+
+> **Verification Standard:** Every proved module below compiles with **0 `sorry`**, **0 `admit`**, **0 `native_decide`**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`, and definitional (`rfl`) bridges against `google-deepmind/formal-conjectures@6a786f997e18e8f095762a2830d191b7e25e505e` (Lean v4.33.1).
+
+---
+
+## Sub-Lemma & Case Status Roadmap
+
+### 1. Structural & Analytic Lemmas
+
+| Component / Lemma | Status | Lean 4 File | Lines | Reference PR |
+| :--- | :---: | :--- | :---: | :---: |
+| **General structural bounds** (block-ratio reductions & admissibility) | ✅ Proved (Lean 4) | [`proofs/general_bounds.lean`](proofs/general_bounds.lean) | 348 | [#155](https://github.com/conjectures-io/conjectures-contribution/pull/155) |
+| **Prime-removal bound** (divisibility & prime-power obstructions) | ✅ Proved (Lean 4) | [`proofs/prime_removal.lean`](proofs/prime_removal.lean) | 665 | [#155](https://github.com/conjectures-io/conjectures-contribution/pull/155) |
+| **General even-$k$ framework** (polynomial remainder reduction) | ✅ Proved (Lean 4) | [`proofs/general_even_k.lean`](proofs/general_even_k.lean) | 407 | [#155](https://github.com/conjectures-io/conjectures-contribution/pull/155) |
+| **Universal $\mathrm{lc}(R_r) < 0$ for all $r \ge 1$** (Cauchy–Goursat contour integration) | ✅ Proved (Lean 4) | [`proofs/even_k_leading_neg.lean`](proofs/even_k_leading_neg.lean) | 2,438 | [#157](https://github.com/conjectures-io/conjectures-contribution/pull/157) |
+| **Super-quadratic lower bound** ($k^2 \lfloor \log_2 k \rfloor < 32n + 10k^2 + 24k$) | ✅ Proved (Lean 4) | [`proofs/super_quadratic_bound.lean`](proofs/super_quadratic_bound.lean) | 941 | [#157](https://github.com/conjectures-io/conjectures-contribution/pull/157) |
+| **Uniform asymptotic closure for all large $k \ge k_0$** | ⏳ Open | — | — | — |
+| **Complete closure of $N = 25$ for all $k \ge 2$** | ⏳ Open | — | — | — |
+
+---
+
+### 2. Case-by-Case Exclusions by Block Length $k$
+
+| Case $k$ | Parity | Status | Lean 4 File | Lines | Notes / Reference |
+| :---: | :---: | :---: | :--- | :---: | :--- |
+| $k = 2$ | Even | ⏳ Open (in this repo) | — | — | Classical Pell-type reduction |
+| **$k = 3$** | **Odd** | **✅ Proved (Lean 4)** | [`proofs/k3.lean`](proofs/k3.lean) | **3,121** | Full unconditional Padé / Euler-integral closure ([PR #154](https://github.com/conjectures-io/conjectures-contribution/pull/154)) |
+| $k = 4$ | Even | 🔗 External PR | — | — | Merged separately in `conjectures-contribution` (`0f2b3b3`) |
+| $k = 5$ | Odd | ⏳ Open | — | — | Next odd target after $k = 3$ |
+| **$k = 6$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k6.lean`](proofs/k6.lean) | **313** | Unconditional exclusion ([PR #153](https://github.com/conjectures-io/conjectures-contribution/pull/153)) |
+| $k = 7, 9, 11, \dots$ | Odd | ⏳ Open | — | — | Requires general odd-$k$ Padé / prime-gap method |
+| $k = 8, 10, 12$ | Even | ⏳ Open (in this repo) | — | — | Candidate targets for `general_even_k` framework |
+| **$k = 14$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k14.lean`](proofs/k14.lean) | **724** | Unconditional exclusion ([PR #153](https://github.com/conjectures-io/conjectures-contribution/pull/153)) |
+| **$k = 16$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k16.lean`](proofs/k16.lean) | **698** | Unconditional exclusion ([PR #153](https://github.com/conjectures-io/conjectures-contribution/pull/153)) |
+| **$k = 18$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k18.lean`](proofs/k18.lean) | **1,126** | Unconditional exclusion ([PR #155](https://github.com/conjectures-io/conjectures-contribution/pull/155)) |
+| **$k = 20$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k20.lean`](proofs/k20.lean) | **486** | Unconditional exclusion ([PR #155](https://github.com/conjectures-io/conjectures-contribution/pull/155)) |
+| $k = 22$ | Even | ⏳ Open | — | — | Candidate target for `general_even_k` framework |
+| **$k = 24$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k24.lean`](proofs/k24.lean) | **491** | Unconditional exclusion ([PR #158](https://github.com/conjectures-io/conjectures-contribution/pull/158)) |
+
+---
+
+## Summary
+- **Total Verified Lean 4 Code:** **11,757 lines** across **12 standalone modules** (`5` structural/analytic lemmas + `7` explicit $k$-exclusions).
+- **Author:** İbrahim Açıkgöz ([`acikgozibrahim032-hub`](https://github.com/acikgozibrahim032-hub)).
