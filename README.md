@@ -1,8 +1,15 @@
 # Erdős Problem #686 ($N = 25$) — Modular Lean 4 Proof Roadmap
 
+[![Lean 4 Verification CI](https://github.com/acikgozibrahim032-hub/erdos686-lean4-proof/actions/workflows/ci.yml/badge.svg)](https://github.com/acikgozibrahim032-hub/erdos686-lean4-proof/actions/workflows/ci.yml)
+
 Kernel-checked Lean 4 / Mathlib formalization breaking down **Erdős Problem #686 ($N = 25$)** into modular structural lemmas, analytic bounds, and explicit $k$-exclusions, tracking what is **proved in Lean 4** vs. what **remains open** to close the full conjecture.
 
 > **Verification Standard:** Every proved module below compiles with **0 `sorry`**, **0 `admit`**, **0 `native_decide`**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`, and definitional (`rfl`) bridges against `google-deepmind/formal-conjectures@6a786f997e18e8f095762a2830d191b7e25e505e` (Lean v4.33.1).
+
+```bash
+# Reproducible local build (pinned to Lean / Mathlib v4.36.0)
+lake exe cache get && lake build
+```
 
 ---
 
@@ -26,7 +33,7 @@ Kernel-checked Lean 4 / Mathlib formalization breaking down **Erdős Problem #68
 
 | Case $k$ | Parity | Status | Lean 4 File | Lines | Notes / Reference |
 | :---: | :---: | :---: | :--- | :---: | :--- |
-| $k = 2$ | Even | ⏳ Open (in this repo) | — | — | Classical Pell-type reduction |
+| **$k = 2$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k2.lean`](proofs/k2.lean) | **91** | Unconditional exclusion (Issue #5: exact midpoint square-completion & parity bound) |
 | **$k = 3$** | **Odd** | **✅ Proved (Lean 4)** | [`proofs/k3.lean`](proofs/k3.lean) | **3,121** | Full unconditional Padé / Euler-integral closure ([PR #154](https://github.com/conjectures-io/conjectures-contribution/pull/154)) |
 | $k = 4$ | Even | 🔗 External PR | — | — | Merged separately in `conjectures-contribution` (`0f2b3b3`) |
 | $k = 5$ | Odd | ⏳ Open | — | — | Next odd target after $k = 3$ |
@@ -39,9 +46,11 @@ Kernel-checked Lean 4 / Mathlib formalization breaking down **Erdős Problem #68
 | **$k = 20$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k20.lean`](proofs/k20.lean) | **486** | Unconditional exclusion ([PR #155](https://github.com/conjectures-io/conjectures-contribution/pull/155)) |
 | **$k = 22$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k22.lean`](proofs/k22.lean) | **886** | Unconditional exclusion (Issue #1: scaled square-completion + 23-window CF lattice elimination) |
 | **$k = 24$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k24.lean`](proofs/k24.lean) | **491** | Unconditional exclusion ([PR #158](https://github.com/conjectures-io/conjectures-contribution/pull/158)) |
+| **$k = 26$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k26.lean`](proofs/k26.lean) | **890** | Unconditional exclusion (Issue #3: scaled square-completion + 27-window CF lattice elimination) |
+| **$k = 28$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k28.lean`](proofs/k28.lean) | **862** | Unconditional exclusion (Issue #4: unscaled square-completion + 9-window CF lattice elimination) |
 
 ---
 
 ## Summary
-- **Total Verified Lean 4 Code:** **12,644 lines** across **13 standalone modules** (`5` structural/analytic lemmas + `8` explicit $k$-exclusions).
+- **Total Verified Lean 4 Code:** **14,487 lines** across **16 standalone modules** (`5` structural/analytic lemmas + `11` explicit $k$-exclusions).
 - **Author:** İbrahim Açıkgöz ([`acikgozibrahim032-hub`](https://github.com/acikgozibrahim032-hub)).
