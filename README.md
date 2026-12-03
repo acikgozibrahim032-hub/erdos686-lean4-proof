@@ -25,6 +25,7 @@ lake exe cache get && lake build
 | **Universal $\mathrm{lc}(R_r) < 0$ for all $r \ge 1$** (Cauchy–Goursat contour integration) | ✅ Proved (Lean 4) | [`proofs/even_k_leading_neg.lean`](proofs/even_k_leading_neg.lean) | 2,438 | [#157](https://github.com/conjectures-io/conjectures-contribution/pull/157) |
 | **Super-quadratic lower bound** ($k^2 \lfloor \log_2 k \rfloor < 32n + 10k^2 + 24k$) | ✅ Proved (Lean 4) | [`proofs/super_quadratic_bound.lean`](proofs/super_quadratic_bound.lean) | 941 | [#157](https://github.com/conjectures-io/conjectures-contribution/pull/157) |
 | **Universal finiteness for all even $k = 2r \ge 2$** (explicit $V_0(r)$ & `Set.Finite`) | ✅ Proved (Lean 4) | [`proofs/even_k_finiteness.lean`](proofs/even_k_finiteness.lean) | 1,130 | — |
+| **Universal finiteness for all square $N = c^2$ ($c \ge 2$) and all even $k = 2r \ge 2$** (explicit $V_0(c, r)$, `Set.Finite`, & $n = 0$ exclusion for all $k \ge 2$) | ✅ Proved (Lean 4) | [`proofs/square_N_even_k_finiteness.lean`](proofs/square_N_even_k_finiteness.lean) | 1,300 | — |
 | **Uniform asymptotic closure for all large $k \ge k_0$** | ⏳ Open | — | — | — |
 | **Complete closure of $N = 25$ for all $k \ge 2$** | ⏳ Open | — | — | — |
 
@@ -53,5 +54,5 @@ lake exe cache get && lake build
 ---
 
 ## Summary
-- **Total Verified Lean 4 Code:** **15,617 lines** across **17 standalone modules** (`6` structural/analytic lemmas + `11` explicit $k$-exclusions).
+- **Total Verified Lean 4 Code:** **16,917 lines** across **18 standalone modules** (`7` structural/analytic lemmas + `11` explicit $k$-exclusions).
 - **Author:** İbrahim Açıkgöz ([`acikgozibrahim032-hub`](https://github.com/acikgozibrahim032-hub)).
