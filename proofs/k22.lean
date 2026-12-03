@@ -419,7 +419,7 @@ private lemma checkWindow_sound {pk qk pk1 qk1 det : ℤ} {m n : ℕ}
         nlinarith only [hnn, hD1_pos, hv_pos]
     have h3 : -25 * (D1 * v) ≤ -25 * D1 * qk := by nlinarith only [hv_lo, hD1_pos]
     have h4 : (D1 * v) * (-26) < (D1 * v) * b := by linarith only [h1, h2, h3]
-    have h5 : -26 < b := lt_of_mul_lt_mul_left h4 (by positivity)
+    have h5 : -26 < b := lt_of_mul_lt_mul_left h4 (mul_nonneg (le_of_lt hD1_pos) (le_of_lt hv_pos))
     omega
   have hb_hi : b ≤ 0 := by
     have hmul : qk * (D1 * u) < qk * (A_hi * v) := mul_lt_mul_of_pos_left hlin_hi hqk_pos
