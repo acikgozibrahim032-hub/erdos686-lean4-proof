@@ -44,7 +44,9 @@ lake exe cache get && lake build
 | $k = 5$ | Odd | ⏳ Open | — | — | Next odd target after $k = 3$ |
 | **$k = 6$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k6.lean`](proofs/k6.lean) | **313** | Unconditional exclusion ([PR #153](https://github.com/conjectures-io/conjectures-contribution/pull/153)) |
 | $k = 7, 9, 11, \dots$ | Odd | ⏳ Open | — | — | Requires general odd-$k$ Padé / prime-gap method |
-| $k = 8, 10, 12$ | Even | ⏳ Open (in this repo) | — | — | Candidate targets for `general_even_k` framework |
+| **$k = 8$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k8.lean`](proofs/k8.lean) | **315** | Unconditional exclusion (square-completion + `64 ∣ Q_8(2k+1)` + finite bracket `0 ≤ n ≤ 2`) |
+| **$k = 10$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k10.lean`](proofs/k10.lean) | **368** | Unconditional exclusion (scaled square-completion `S = 8` + `10 ∣ 5Q_10(v) - Q_10(u)` + finite bracket `0 ≤ n ≤ 9729`) |
+| **$k = 12$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k12.lean`](proofs/k12.lean) | **334** | Unconditional exclusion (square-completion + `288 ∣ Q_12(2k+1)` + finite bracket `0 ≤ n ≤ 61`) |
 | **$k = 14$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k14.lean`](proofs/k14.lean) | **724** | Unconditional exclusion ([PR #153](https://github.com/conjectures-io/conjectures-contribution/pull/153)) |
 | **$k = 16$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k16.lean`](proofs/k16.lean) | **698** | Unconditional exclusion ([PR #153](https://github.com/conjectures-io/conjectures-contribution/pull/153)) |
 | **$k = 18$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k18.lean`](proofs/k18.lean) | **1,126** | Unconditional exclusion ([PR #155](https://github.com/conjectures-io/conjectures-contribution/pull/155)) |
@@ -57,5 +59,5 @@ lake exe cache get && lake build
 ---
 
 ## Summary
-- **Total Verified Lean 4 Code:** **19,235 lines** across **21 standalone modules** (`10` structural/analytic lemmas + `11` explicit $k$-exclusions).
+- **Total Verified Lean 4 Code:** **20,252 lines** across **24 standalone modules** (`10` structural/analytic lemmas + `14` explicit $k$-exclusions).
 - **Author:** İbrahim Açıkgöz ([`acikgozibrahim032-hub`](https://github.com/acikgozibrahim032-hub)).
