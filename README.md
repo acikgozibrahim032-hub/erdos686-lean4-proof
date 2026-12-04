@@ -27,7 +27,7 @@ lake exe cache get && lake build
 | **Universal finiteness for all even $k = 2r \ge 2$** (explicit $V_0(r)$ & `Set.Finite`) | ✅ Proved (Lean 4) | [`proofs/even_k_finiteness.lean`](proofs/even_k_finiteness.lean) | 1,130 | — |
 | **Universal finiteness for all square $N = c^2$ ($c \ge 2$) and all even $k = 2r \ge 2$** (explicit $V_0(c, r)$, `Set.Finite`, & $n = 0$ exclusion for all $k \ge 2$) | ✅ Proved (Lean 4) | [`proofs/square_N_even_k_finiteness.lean`](proofs/square_N_even_k_finiteness.lean) | 1,300 | — |
 | **Universal small-$n$ exclusion ($0 \le n \le 200$, corollary $0 \le n \le 100$, all $k \ge 2$)** | ✅ Proved (Lean 4) | [`proofs/small_n_all_k.lean`](proofs/small_n_all_k.lean) | 305 | — |
-| **General odd-$k$ structural, $5$-adic & Diophantine framework** (all odd $k = 2r + 1 \ge 3$, sharp $k = 5$ bounds & $125$-divisibility; see [`notes/odd_k_analysis.md`](notes/odd_k_analysis.md)) | ✅ Proved (Lean 4) | [`proofs/general_odd_k.lean`](proofs/general_odd_k.lean) | 862 | — |
+| **General odd-$k$ structural, $5$-adic & Diophantine framework** (all odd $k = 2r + 1 \ge 3$, sharp $k = 5$ bounds & $125$-divisibility; see [`notes/odd_k_analysis.md`](notes/odd_k_analysis.md)) | ✅ Proved (Lean 4) | [`proofs/general_odd_k.lean`](proofs/general_odd_k.lean) | 861 | — |
 | **Uniform asymptotic closure for all large $k \ge k_0$** | ⏳ Open | — | — | — |
 | **Complete closure of $N = 25$ for all $k \ge 2$** | ⏳ Open | — | — | — |
 
@@ -56,5 +56,5 @@ lake exe cache get && lake build
 ---
 
 ## Summary
-- **Total Verified Lean 4 Code:** **18,084 lines** across **20 standalone modules** (`9` structural/analytic lemmas + `11` explicit $k$-exclusions).
+- **Total Verified Lean 4 Code:** **18,083 lines** across **20 standalone modules** (`9` structural/analytic lemmas + `11` explicit $k$-exclusions).
 - **Author:** İbrahim Açıkgöz ([`acikgozibrahim032-hub`](https://github.com/acikgozibrahim032-hub)).

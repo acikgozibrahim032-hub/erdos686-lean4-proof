@@ -565,9 +565,8 @@ theorem odd_k_diophantine_approx_rat {r : ℕ} (hr : 1 ≤ r) {x y : ℤ}
 
 private lemma prime_five : Nat.Prime 5 := by decide
 
-private lemma v5_eq_factorization (n : ℕ) : padicValNat 5 n = n.factorization 5 := by
-  conv_rhs => rw [Nat.factorization_def n prime_five]
-  simp [padicValNat]
+private lemma v5_eq_factorization (n : ℕ) : padicValNat 5 n = n.factorization 5 :=
+  (Nat.factorization_def n prime_five).symm
 
 private lemma block_prod_ne_zero (k m : ℕ) : (∏ i ∈ Finset.Icc 1 k, (m + i)) ≠ 0 := by
   have hpos : 0 < ∏ i ∈ Finset.Icc 1 k, (m + i) :=
