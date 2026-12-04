@@ -193,7 +193,7 @@ private lemma Q10Z_pos {v : ℤ} (hv : 11 ≤ v) : 0 < Q10Z v := by
 private lemma Q10Z_odd (k : ℤ) : Q10Z (2 * k + 1) % 2 = 1 := by
   dsimp only [Q10Z]
   have hid : 8 * (2 * k + 1) ^ 5 - 660 * (2 * k + 1) ^ 3 + 7887 * (2 * k + 1) =
-      2 * (128 * k ^ 5 + 320 * k ^ 4 - 2320 * k ^ 3 - 3640 * k ^ 2 + 6017 * k + 3617) + 1 := by
+      2 * (128 * k ^ 5 + 320 * k ^ 4 - 2320 * k ^ 3 - 3800 * k ^ 2 + 5947 * k + 3617) + 1 := by
     ring
   rw [hid]
   omega
