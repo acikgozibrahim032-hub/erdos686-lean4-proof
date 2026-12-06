@@ -57,9 +57,11 @@ lake exe cache get && lake build
 | **$k = 28$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k28.lean`](proofs/k28.lean) | **862** | Unconditional exclusion (Issue #4: unscaled square-completion + 9-window CF lattice elimination) |
 | **$k = 30$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k30.lean`](proofs/k30.lean) | **909** | Unconditional exclusion (scaled square-completion `S = 2048` + `60750 ∣ 5Q_30(v) - Q_30(u)` + 31-window CF lattice elimination) |
 | **$k = 32$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k32.lean`](proofs/k32.lean) | **901** | Unconditional exclusion (unscaled square-completion + `6442450944 ∣ 5Q_32(v) - Q_32(u)` + 3-window CF lattice elimination) |
+| **$k = 34$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k34.lean`](proofs/k34.lean) | **915** | Unconditional exclusion (scaled square-completion `S = 32768` + `510 ∣ 5Q_34(v) - Q_34(u)` + 43-window CF lattice elimination) |
+| **$k = 38$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k38.lean`](proofs/k38.lean) | **929** | Unconditional exclusion (scaled square-completion `S = 65536` + `38 ∣ 5Q_38(v) - Q_38(u)` + 45-window CF lattice elimination) |
 
 ---
 
 ## Summary
-- **Total Verified Lean 4 Code:** **22,062 lines** across **26 standalone modules** (`10` structural/analytic lemmas + `16` explicit $k$-exclusions).
+- **Total Verified Lean 4 Code:** **23,906 lines** across **28 standalone modules** (`10` structural/analytic lemmas + `18` explicit $k$-exclusions).
 - **Author:** İbrahim Açıkgöz ([`acikgozibrahim032-hub`](https://github.com/acikgozibrahim032-hub)).
