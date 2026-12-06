@@ -30,7 +30,7 @@ lake exe cache get && lake build
 | **Extended universal small-$n$ exclusion ($0 \le n \le 500$, all $k \ge 2$, even and odd)** | ✅ Proved (Lean 4) | [`proofs/small_n_extend.lean`](proofs/small_n_extend.lean) | 232 | — |
 | **General odd-$k$ structural, $5$-adic & Diophantine framework** (all odd $k = 2r + 1 \ge 3$, sharp $k = 5$ bounds & $125$-divisibility; see [`notes/odd_k_analysis.md`](notes/odd_k_analysis.md)) | ✅ Proved (Lean 4) | [`proofs/general_odd_k.lean`](proofs/general_odd_k.lean) | 861 | — |
 | **Universal finiteness for all perfect powers $N = c^d$ ($c, d \ge 2$) and $d \mid k$** (full Runge regime, explicit $N_0(c, d, r)$ & `Set.Finite`) | ✅ Proved (Lean 4) | [`proofs/power_N_div_k_finiteness.lean`](proofs/power_N_div_k_finiteness.lean) | 1,152 | — |
-| **Master partial-closure bridge** (unifies all 27 explicit $k$-exclusions $k=3$ & even $2 \le k \le 52$, $n \le 500$ exclusion, even-$k$ finiteness, & super-quadratic bound) | ✅ Proved (Lean 4) | [`proofs/master_bridge.lean`](proofs/master_bridge.lean) | 157 | — |
+| **Master partial-closure bridge** (unifies all 31 explicit $k$-exclusions $k=3$ & even $2 \le k \le 60$, $n \le 500$ exclusion, even-$k$ finiteness, & super-quadratic bound) | ✅ Proved (Lean 4) | [`proofs/master_bridge.lean`](proofs/master_bridge.lean) | 165 | — |
 | **Uniform asymptotic closure for all large $k \ge k_0$** | ⏳ Open | — | — | — |
 | **Complete closure of $N = 25$ for all $k \ge 2$** | ⏳ Open | — | — | — |
 
@@ -67,9 +67,13 @@ lake exe cache get && lake build
 | **$k = 48$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k48.lean`](proofs/k48.lean) | **885** | Unconditional disjoint exclusion (`m ≥ n + 48`, unscaled `S = 1` + `110075314176 ∣ 5Q_48(v) - Q_48(u)` + 26-window CF lattice elimination; notes overlapping `(m, n) = (2, 1)`) |
 | **$k = 50$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k50.lean`](proofs/k50.lean) | **984** | Unconditional exclusion (scaled square-completion `S = 4194304` + `6250 ∣ 5Q_50(v) - Q_50(u)` + 81-window CF lattice elimination) |
 | **$k = 52$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k52.lean`](proofs/k52.lean) | **960** | Unconditional exclusion (unscaled square-completion `S = 1` + `11075584 ∣ 5Q_52(v) - Q_52(u)` + 28-window CF lattice elimination) |
+| **$k = 54$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k54.lean`](proofs/k54.lean) | **987** | Unconditional exclusion (scaled square-completion `S = 8388608` + `39366 ∣ 5Q_54(v) - Q_54(u)` + 84-window CF lattice elimination) |
+| **$k = 56$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k56.lean`](proofs/k56.lean) | **937** | Unconditional exclusion (unscaled square-completion `S = 1` + `644513529856 ∣ 5Q_56(v) - Q_56(u)` + 25-window CF lattice elimination) |
+| **$k = 58$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k58.lean`](proofs/k58.lean) | **1,095** | Unconditional exclusion (scaled square-completion `S = 33554432` + `870 ∣ 5Q_58(v) - Q_58(u)` + 102-window CF lattice elimination) |
+| **$k = 60$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k60.lean`](proofs/k60.lean) | **977** | Unconditional exclusion (unscaled square-completion `S = 1` + `483729408000000 ∣ 5Q_60(v) - Q_60(u)` + 36-window CF lattice elimination) |
 
 ---
 
 ## Summary
-- **Total Verified Lean 4 Code:** **37,702 lines** across **45 standalone modules** (including all even $2 \le k \le 52$, $k = 3$, extended $0 \le n \le 500$ all-$k$ exclusion, structural/analytic lemmas, and unified `master_bridge.lean`).
+- **Total Verified Lean 4 Code:** **41,738 lines** across **49 standalone modules** (including all even $2 \le k \le 60$, $k = 3$, extended $0 \le n \le 500$ all-$k$ exclusion, structural/analytic lemmas, and unified `master_bridge.lean`).
 - **Author:** İbrahim Açıkgöz ([`acikgozibrahim032-hub`](https://github.com/acikgozibrahim032-hub)).

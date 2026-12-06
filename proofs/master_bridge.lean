@@ -25,6 +25,10 @@ import proofs.k46
 import proofs.k48
 import proofs.k50
 import proofs.k52
+import proofs.k54
+import proofs.k56
+import proofs.k58
+import proofs.k60
 import proofs.small_n_all_k
 import proofs.small_n_extend
 import proofs.even_k_finiteness
@@ -33,8 +37,8 @@ import proofs.super_quadratic_bound
 /-!
 # Master Partial-Closure Bridge for Erdős Problem #686 (N = 25)
 
-Unifies all 27 kernel-verified explicit block-length exclusions (`k = 3` and every even
-`k ∈ {2, 4, 6, ..., 52}`), the extended universal small-`n` exclusion (`0 ≤ n ≤ 500` for all `k ≥ 2`),
+Unifies all 31 kernel-verified explicit block-length exclusions (`k = 3` and every even
+`k ∈ {2, 4, 6, ..., 60}`), the extended universal small-`n` exclusion (`0 ≤ n ≤ 500` for all `k ≥ 2`),
 universal even-`k` finiteness (`Set.Finite` for every even `k = 2r ≥ 2`), and the super-quadratic
 asymptotic lower bound (`k^2 * ⌊log_2 k⌋ < 32n + 10k^2 + 24k` for all `k ≥ 11`) into a single
 coherent interface against `Erdos686.erdos_686.variants.twenty_five`.
@@ -64,9 +68,9 @@ private lemma nat_eq_iff_rat_div {k m n : ℕ} :
       exact_mod_cast hz
     exact hn.symm
 
-/-- Unconditional exclusion of every even block length `2 ≤ k ≤ 52` (26 consecutive even cases)
+/-- Unconditional exclusion of every even block length `2 ≤ k ≤ 60` (30 consecutive even cases)
 in the rational-quotient formulation of `Erdos686.erdos_686.variants.twenty_five`. -/
-theorem no_ratio_even_k_le_52 {k n m : ℕ} (hk2 : 2 ≤ k) (hk52 : k ≤ 52) (heven : k % 2 = 0)
+theorem no_ratio_even_k_le_60 {k n m : ℕ} (hk2 : 2 ≤ k) (hk60 : k ≤ 60) (heven : k % 2 = 0)
     (hmn : m ≥ n + k) :
     (25 : ℚ) ≠ (∏ i ∈ Finset.Icc 1 k, (m + i)) / (∏ i ∈ Finset.Icc 1 k, (n + i)) := by
   intro h
@@ -74,11 +78,11 @@ theorem no_ratio_even_k_le_52 {k n m : ℕ} (hk2 : 2 ≤ k) (hk52 : k ≤ 52) (h
       k = 2 ∨ k = 4 ∨ k = 6 ∨ k = 8 ∨ k = 10 ∨ k = 12 ∨ k = 14 ∨ k = 16 ∨
       k = 18 ∨ k = 20 ∨ k = 22 ∨ k = 24 ∨ k = 26 ∨ k = 28 ∨ k = 30 ∨ k = 32 ∨
       k = 34 ∨ k = 36 ∨ k = 38 ∨ k = 40 ∨ k = 42 ∨ k = 44 ∨ k = 46 ∨ k = 48 ∨
-      k = 50 ∨ k = 52 := by omega
+      k = 50 ∨ k = 52 ∨ k = 54 ∨ k = 56 ∨ k = 58 ∨ k = 60 := by omega
   rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
       rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
       rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-      rfl | rfl
+      rfl | rfl | rfl | rfl | rfl | rfl
   · exact Contribution.Erdos686TwoTwentyFive.erdos_686_variants_twenty_five_k2_bridge ⟨n, m, hmn, h⟩
   · exact Contribution.Erdos686FourTwentyFive.erdos_686_variants_twenty_five_k4_bridge ⟨n, m, hmn, h⟩
   · exact Contribution.Erdos686SixTwentyFive.no_ratio_twenty_five_six m n h
@@ -105,27 +109,31 @@ theorem no_ratio_even_k_le_52 {k n m : ℕ} (hk2 : 2 ≤ k) (hk52 : k ≤ 52) (h
   · exact Contribution.Erdos686FortyEightTwentyFive.erdos_686_variants_twenty_five_k48_bridge ⟨n, m, hmn, h⟩
   · exact Contribution.Erdos686FiftyTwentyFive.erdos_686_variants_twenty_five_k50_bridge ⟨n, m, hmn, h⟩
   · exact Contribution.Erdos686FiftyTwoTwentyFive.erdos_686_variants_twenty_five_k52_bridge ⟨n, m, hmn, h⟩
+  · exact Contribution.Erdos686FiftyFourTwentyFive.erdos_686_variants_twenty_five_k54_bridge ⟨n, m, hmn, h⟩
+  · exact Contribution.Erdos686FiftySixTwentyFive.erdos_686_variants_twenty_five_k56_bridge ⟨n, m, hmn, h⟩
+  · exact Contribution.Erdos686FiftyEightTwentyFive.erdos_686_variants_twenty_five_k58_bridge ⟨n, m, hmn, h⟩
+  · exact Contribution.Erdos686SixtyTwentyFive.erdos_686_variants_twenty_five_k60_bridge ⟨n, m, hmn, h⟩
 
-/-- Unconditional exclusion of every even `2 ≤ k ≤ 52` and `k = 3` (27 explicit lengths)
+/-- Unconditional exclusion of every even `2 ≤ k ≤ 60` and `k = 3` (31 explicit lengths)
 in the `ℕ` product formulation. -/
-theorem no_sol_even_le_52_or_k3 {k m n : ℕ} (hk : (2 ≤ k ∧ k ≤ 52 ∧ k % 2 = 0) ∨ k = 3)
+theorem no_sol_even_le_60_or_k3 {k m n : ℕ} (hk : (2 ≤ k ∧ k ≤ 60 ∧ k % 2 = 0) ∨ k = 3)
     (hmn : m ≥ n + k) :
     (∏ i ∈ Finset.Icc 1 k, (m + i)) ≠ 25 * (∏ i ∈ Finset.Icc 1 k, (n + i)) := by
   intro heq
   have hrat := nat_eq_iff_rat_div.mp heq
-  rcases hk with ⟨hk2, hk52, heven⟩ | rfl
-  · exact no_ratio_even_k_le_52 hk2 hk52 heven hmn hrat
+  rcases hk with ⟨hk2, hk60, heven⟩ | rfl
+  · exact no_ratio_even_k_le_60 hk2 hk60 heven hmn hrat
   · exact Contribution.Erdos686ThreeTwentyFive.erdos_686_variants_twenty_five_k3_bridge ⟨n, m, hmn, hrat⟩
 
 /-- Master partial-closure theorem for Erdős Problem #686 (`N = 25`):
 any disjoint solution `(k, m, n)` with `k ≥ 2` and `m ≥ n + k` must satisfy:
 1. `501 ≤ n` (extended universal small-`n` exclusion),
-2. either `k` is odd with `k ≥ 5` or `k` is even with `k ≥ 54`,
+2. either `k` is odd with `k ≥ 5` or `k` is even with `k ≥ 62`,
 3. `k ≥ 11 → k^2 * Nat.log 2 k < 32 * n + 10 * k^2 + 24 * k` (super-quadratic lower bound). -/
 theorem erdos_686_twenty_five_master_constraints {k m n : ℕ} (hk : 2 ≤ k) (hmn : m ≥ n + k)
     (heq : (∏ i ∈ Finset.Icc 1 k, (m + i)) = 25 * (∏ i ∈ Finset.Icc 1 k, (n + i))) :
     501 ≤ n ∧
-    ((k % 2 = 1 ∧ 5 ≤ k) ∨ (k % 2 = 0 ∧ 54 ≤ k)) ∧
+    ((k % 2 = 1 ∧ 5 ≤ k) ∨ (k % 2 = 0 ∧ 62 ≤ k)) ∧
     (11 ≤ k → k ^ 2 * Nat.log 2 k < 32 * n + 10 * k ^ 2 + 24 * k) := by
   refine ⟨?_, ?_, ?_⟩
   · by_contra hlt
@@ -136,14 +144,14 @@ theorem erdos_686_twenty_five_master_constraints {k m n : ℕ} (hk : 2 ≤ k) (h
     · right
       refine ⟨heven, ?_⟩
       by_contra hlt
-      have hk52 : k ≤ 52 := by omega
-      exact no_sol_even_le_52_or_k3 (Or.inl ⟨hk, hk52, heven⟩) hmn heq
+      have hk60 : k ≤ 60 := by omega
+      exact no_sol_even_le_60_or_k3 (Or.inl ⟨hk, hk60, heven⟩) hmn heq
     · left
       have hodd : k % 2 = 1 := by omega
       refine ⟨hodd, ?_⟩
       by_contra hlt
       have hk3 : k = 3 := by omega
-      exact no_sol_even_le_52_or_k3 (Or.inr hk3) hmn heq
+      exact no_sol_even_le_60_or_k3 (Or.inr hk3) hmn heq
   · intro hk11
     exact Contribution.Erdos686SuperQuadraticBoundTwentyFive.super_quadratic_bound_master
       hk11 hmn heq
