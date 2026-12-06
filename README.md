@@ -55,10 +55,11 @@ lake exe cache get && lake build
 | **$k = 24$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k24.lean`](proofs/k24.lean) | **491** | Unconditional exclusion ([PR #158](https://github.com/conjectures-io/conjectures-contribution/pull/158)) |
 | **$k = 26$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k26.lean`](proofs/k26.lean) | **890** | Unconditional exclusion (Issue #3: scaled square-completion + 27-window CF lattice elimination) |
 | **$k = 28$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k28.lean`](proofs/k28.lean) | **862** | Unconditional exclusion (Issue #4: unscaled square-completion + 9-window CF lattice elimination) |
+| **$k = 30$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k30.lean`](proofs/k30.lean) | **909** | Unconditional exclusion (scaled square-completion `S = 2048` + `60750 ∣ 5Q_30(v) - Q_30(u)` + 31-window CF lattice elimination) |
 | **$k = 32$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k32.lean`](proofs/k32.lean) | **901** | Unconditional exclusion (unscaled square-completion + `6442450944 ∣ 5Q_32(v) - Q_32(u)` + 3-window CF lattice elimination) |
 
 ---
 
 ## Summary
-- **Total Verified Lean 4 Code:** **21,153 lines** across **25 standalone modules** (`10` structural/analytic lemmas + `15` explicit $k$-exclusions).
+- **Total Verified Lean 4 Code:** **22,062 lines** across **26 standalone modules** (`10` structural/analytic lemmas + `16` explicit $k$-exclusions).
 - **Author:** İbrahim Açıkgöz ([`acikgozibrahim032-hub`](https://github.com/acikgozibrahim032-hub)).
