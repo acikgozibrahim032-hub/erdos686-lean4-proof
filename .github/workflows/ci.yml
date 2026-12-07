@@ -67,4 +67,13 @@ jobs:
       - name: Build all proof modules
         shell: bash
         run: |
+          sudo fallocate -l 8G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          lake build proofs.k42 proofs.k44
+          lake build proofs.k46 proofs.k48
+          lake build proofs.k50 proofs.k52
+          lake build proofs.k54 proofs.k56
+          lake build proofs.k58 proofs.k60
           lake build
