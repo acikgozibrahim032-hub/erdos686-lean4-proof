@@ -76,4 +76,6 @@ jobs:
           lake build proofs.k50 proofs.k52
           lake build proofs.k54 proofs.k56
           lake build proofs.k58 proofs.k60
+          lake build proofs.k62 proofs.k64
+          lake build proofs.k66 proofs.k68
           lake build

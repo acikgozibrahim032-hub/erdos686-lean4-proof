@@ -30,7 +30,7 @@ lake exe cache get && lake build
 | **Extended universal small-$n$ exclusion ($0 \le n \le 500$, all $k \ge 2$, even and odd)** | ✅ Proved (Lean 4) | [`proofs/small_n_extend.lean`](proofs/small_n_extend.lean) | 232 | — |
 | **General odd-$k$ structural, $5$-adic & Diophantine framework** (all odd $k = 2r + 1 \ge 3$, sharp $k = 5$ bounds & $125$-divisibility; see [`notes/odd_k_analysis.md`](notes/odd_k_analysis.md)) | ✅ Proved (Lean 4) | [`proofs/general_odd_k.lean`](proofs/general_odd_k.lean) | 861 | — |
 | **Universal finiteness for all perfect powers $N = c^d$ ($c, d \ge 2$) and $d \mid k$** (full Runge regime, explicit $N_0(c, d, r)$ & `Set.Finite`) | ✅ Proved (Lean 4) | [`proofs/power_N_div_k_finiteness.lean`](proofs/power_N_div_k_finiteness.lean) | 1,152 | — |
-| **Master partial-closure bridge** (unifies all 34 explicit $k$-exclusions $k=3$, even $2 \le k \le 64$, & $k=68$, $n \le 500$ exclusion, even-$k$ finiteness, & super-quadratic bound) | ✅ Proved (Lean 4) | [`proofs/master_bridge.lean`](proofs/master_bridge.lean) | 175 | — |
+| **Master partial-closure bridge** (unifies all 35 explicit $k$-exclusions: uninterrupted even $2 \le k \le 68$ & $k=3$, $n \le 500$ exclusion, even-$k$ finiteness, super-quadratic & sharpened prime-removal bounds, $k = 5$ CF exclusion $v > 10^{22}$, and $k = 7$ septic reduction) | ✅ Proved (Lean 4) | [`proofs/master_bridge.lean`](proofs/master_bridge.lean) | 200 | — |
 | **Uniform asymptotic closure for all large $k \ge k_0$** | ⏳ Open | — | — | — |
 | **Complete closure of $N = 25$ for all $k \ge 2$** | ⏳ Open | — | — | — |
 
@@ -73,10 +73,11 @@ lake exe cache get && lake build
 | **$k = 60$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k60.lean`](proofs/k60.lean) | **977** | Unconditional exclusion (unscaled square-completion `S = 1` + `483729408000000 ∣ 5Q_60(v) - Q_60(u)` + 36-window CF lattice elimination) |
 | **$k = 62$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k62.lean`](proofs/k62.lean) | **1,111** | Unconditional exclusion (scaled square-completion `S = 67108864` + `1302 ∣ 5Q_62(v) - Q_62(u)` + 106-window CF lattice elimination) |
 | **$k = 64$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k64.lean`](proofs/k64.lean) | **1,027** | Unconditional exclusion (unscaled square-completion `S = 1` + `90194313216 ∣ 5Q_64(v) - Q_64(u)` + 42-window CF lattice elimination) |
+| **$k = 66$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k66.lean`](proofs/k66.lean) | **1,124** | Unconditional exclusion (scaled square-completion `S = 2147483648` + `66 ∣ 5Q_66(v) - Q_66(u)` + 98-window CF lattice elimination) |
 | **$k = 68$** | **Even** | **✅ Proved (Lean 4)** | [`proofs/k68.lean`](proofs/k68.lean) | **1,042** | Unconditional exclusion (unscaled square-completion `S = 1` + `1363673088 ∣ 5Q_68(v) - Q_68(u)` + 45-window CF lattice elimination) |
 
 ---
 
 ## Summary
-- **Total Verified Lean 4 Code:** **44,957 lines** across **52 standalone modules** (including all even $2 \le k \le 64$, $k = 68$, $k = 3$, extended $0 \le n \le 500$ all-$k$ exclusion, structural/analytic lemmas, and unified `master_bridge.lean`).
+- **Total Verified Lean 4 Code:** **46,107 lines** across **53 standalone modules** (uninterrupted closure of all 34 consecutive even $2 \le k \le 68$ plus $k = 3$, extended $0 \le n \le 500$ all-$k$ exclusion, structural/analytic lemmas, sharpened prime-removal bound, $k = 5$ CF exclusion $v > 10^{22}$, $k = 7$ septic reduction, and unified `master_bridge.lean`).
 - **Author:** İbrahim Açıkgöz ([`acikgozibrahim032-hub`](https://github.com/acikgozibrahim032-hub)).
